@@ -1,0 +1,43 @@
+// src/styles/_dark-mode.scss
+[data-theme="dark"] {
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+  
+  .input-field,
+  .input-select,
+  .input-textarea {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    
+    &:focus {
+      border-color: var(--primary);
+    }
+  }
+  
+  .btn-outline {
+    border-color: var(--border-color);
+    color: var(--text-primary);
+    
+    &:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+  }
+  
+  .bg-gray-50,
+  .bg-gray-100 {
+    background-color: var(--bg-tertiary);
+  }
+  
+  .text-gray-500,
+  .text-gray-600 {
+    color: var(--text-tertiary);
+  }
+  
+  .border {
+    border-color: var(--border-color);
+  }
+}

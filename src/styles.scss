@@ -1,0 +1,361 @@
+// /* src/styles.scss */
+// @tailwind base;
+// @tailwind components;
+// @tailwind utilities;
+
+/* src/styles.scss */
+@use 'tailwindcss/base' as *;
+@use 'tailwindcss/components' as *;
+@use 'tailwindcss/utilities' as *;
+
+// Importar todos los módulos
+@import './app/shared/styles/_variables';
+@import './app/shared/styles/_themes';
+@import './app/shared/styles/_reset';
+@import './app/shared/styles/_buttons';
+@import './app/shared/styles/_forms';
+@import './app/shared/styles/_cards';
+@import './app/shared/styles/_layout';
+@import './app/shared/styles/_charts';
+@import './app/shared/styles/_animations';
+@import './app/shared/styles/_utilities';
+@import './app/shared/styles/_dark-mode';
+
+// Estilos globales adicionales
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+// Scrollbar personalizada
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 4px;
+  
+  &:hover {
+    background: var(--gray-500);
+  }
+}
+
+// Loader
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+// Toast personalizados
+.toast-success {
+  background-color: var(--success) !important;
+}
+
+.toast-error {
+  background-color: var(--danger) !important;
+}
+
+.toast-warning {
+  background-color: var(--warning) !important;
+}
+
+.toast-info {
+  background-color: var(--info) !important;
+}
+
+
+/* Variables globales */
+:root {
+  --primary: #4caf50;
+  --primary-dark: #2e7d32;
+  --secondary: #2196f3;
+  --danger: #f44336;
+  --warning: #ff9800;
+  --success: #4caf50;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--gray-100);
+  color: var(--gray-800);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-200);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-400);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
+
+/* Clases utilitarias */
+.btn-primary {
+  background-color: #43a047;
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: #2e7d32;
+}
+
+.btn-secondary {
+  background-color: #1e88e5;
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background-color: #1565c0;
+}
+
+.btn-outline {
+  border: 2px solid #43a047;
+  color: #43a047;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  background: transparent;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background-color: #43a047;
+  color: white;
+}
+
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.card:hover {
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+.input-field:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.input-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
+
+/* Animación de carga */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #4caf50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+
+
+
+// @import 'tailwindcss/base';
+// @import 'tailwindcss/components';
+// @import 'tailwindcss/utilities';
+
+// // Variables globales
+// :root {
+//   --primary: #4caf50;
+//   --primary-dark: #2e7d32;
+//   --secondary: #2196f3;
+//   --danger: #f44336;
+//   --warning: #ff9800;
+//   --success: #4caf50;
+//   --gray-100: #f5f7fb;
+//   --gray-200: #e4e7eb;
+//   --gray-300: #cbd5e1;
+//   --gray-400: #94a3b8;
+//   --gray-500: #64748b;
+//   --gray-600: #475569;
+//   --gray-700: #334155;
+//   --gray-800: #1e293b;
+//   --gray-900: #0f172a;
+// }
+
+// // Estilos globales
+// * {
+//   margin: 0;
+//   padding: 0;
+//   box-sizing: border-box;
+// }
+
+// body {
+//   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+//   background-color: var(--gray-100);
+//   color: var(--gray-800);
+// }
+
+// // Scrollbar personalizada
+// ::-webkit-scrollbar {
+//   width: 8px;
+//   height: 8px;
+// }
+
+// ::-webkit-scrollbar-track {
+//   background: var(--gray-200);
+//   border-radius: 4px;
+// }
+
+// ::-webkit-scrollbar-thumb {
+//   background: var(--gray-400);
+//   border-radius: 4px;
+// }
+
+// ::-webkit-scrollbar-thumb:hover {
+//   background: var(--gray-500);
+// }
+
+// // Clases utilitarias personalizadas
+// @layer components {
+// //   .btn-primary {
+// //     @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+// //   }
+  
+// //   .btn-secondary {
+// //     @apply bg-secondary-600 hover:bg-secondary-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+// //   }
+  
+// //   .btn-outline {
+// //     @apply border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+// //   }
+  
+// //   .card {
+// //     @apply bg-white rounded-xl shadow-md overflow-hidden transition-all duration-200 hover:shadow-lg;
+// //   }
+  
+// //   .input-field {
+// //     @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+// //   }
+  
+// //   .input-label {
+// //     @apply block text-sm font-medium text-gray-700 mb-1;
+// //   }
+  
+// //   .input-error {
+// //     @apply text-sm text-danger-600 mt-1;
+// //   }
+  
+// //   .badge {
+// //     @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+// //   }
+  
+// //   .badge-success {
+// //     @apply bg-green-100 text-green-800;
+// //   }
+  
+// //   .badge-warning {
+// //     @apply bg-yellow-100 text-yellow-800;
+// //   }
+  
+// //   .badge-danger {
+// //     @apply bg-red-100 text-red-800;
+// //   }
+  
+// //   .badge-info {
+// //     @apply bg-blue-100 text-blue-800;
+// //   }
+// }
+
+// // Animaciones
+// @keyframes pulse {
+//   0%, 100% {
+//     opacity: 1;
+//   }
+//   50% {
+//     opacity: 0.5;
+//   }
+// }
+
+// .animate-pulse-slow {
+//   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+// }
+
+// // Loading skeleton
+// // .skeleton {
+// //   @apply bg-gray-200 rounded animate-pulse;
+// // }
+
+// // // Toast personalizado
+// // .toast-success {
+// //   @apply bg-green-500 text-white rounded-lg shadow-lg;
+// // }
+
+// // .toast-error {
+// //   @apply bg-red-500 text-white rounded-lg shadow-lg;
+// // }
+
+// // .toast-info {
+// //   @apply bg-blue-500 text-white rounded-lg shadow-lg;
+// // }

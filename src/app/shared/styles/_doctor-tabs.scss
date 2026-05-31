@@ -1,0 +1,113 @@
+// src/shared/styles/_doctor-tabs.scss
+.doctor-tabs {
+  background: var(--bg-card);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  
+  .tabs-header {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    
+    &::-webkit-scrollbar {
+      height: 2px;
+    }
+    
+    button {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.2s;
+      position: relative;
+      
+      &:hover {
+        color: var(--primary);
+        background: rgba(var(--primary-rgb), 0.05);
+      }
+      
+      &.active {
+        color: var(--primary);
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: var(--primary);
+        }
+      }
+    }
+  }
+  
+  .tabs-content {
+    padding: 1.5rem;
+  }
+}
+
+// Tablas
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: var(--bg-secondary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  td {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  tr:hover td {
+    background: var(--bg-tertiary);
+  }
+}
+
+// Estadísticas
+.stats-grid {
+  display: grid;
+  gap: 1rem;
+  
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.2s;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      margin-top: 0.25rem;
+    }
+  }
+}
